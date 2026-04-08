@@ -1,16 +1,10 @@
 import { Router } from "express";
-import userRouter from "./user.mjs";
-import productRouter from "./product.mjs"
-import authRouter from "./auth.mjs"
-
-const router = Router()
+import userRouter from "./user-routes.mjs";
 
 
-router.use("/users",userRouter)
-router.use("/products",productRouter)
-router.use("/auth",authRouter)
+const routes = Router()
+
+routes.use('/user',userRouter)
 
 
-export default router
-
-
+export default routes 

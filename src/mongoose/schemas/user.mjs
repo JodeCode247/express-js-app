@@ -3,17 +3,18 @@ import mongoose from "mongoose";
 
 const UserSchema = new mongoose.Schema({
      username:{
-        types: mongoose.Schema.Types.String,
+        type: String,
         required: [true, 'Username is required'],
-        unique: true
+        minLength: [3, 'Must be at least 3 characters']
      },
      password:{
-        types: mongoose.Schema.Types.String,
+        type:String,
         requires:true
      },
      email: {
     type: String,
-    match: [/.+\@.+\..+/, 'Please fill a valid email address'], // Built-in: regex
+    required: [true, 'Email is required'], // Recommended to add this
+   unique: true // Highly recommended for users
   },
 })
 
